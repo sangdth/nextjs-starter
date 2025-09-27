@@ -49,18 +49,75 @@ _If you are looking for a React admin dashboard starter, here is the [repo](http
 
 ## Getting Started
 
-Follow these steps to clone the repository and start the development server:
+#### For Development
 
-- `git clone https://github.com/Kiranism/next-shadcn-dashboard-starter.git`
-- `npm install`
-- Create a `.env.local` file by copying the example environment file:
-  `cp env.example.txt .env.local`
-- Add the required environment variables to the `.env.local` file.
-- `npm run dev`
+- We use `pnpm` package manager. Get it [here](https://pnpm.io/installation).
+- Make sure Docker up and running.
+- If your Docker account has 2FA enabled, you have to create a Personal Access Token and login before:
+    - Follow [this guide](https://docs.docker.com/docker-hub/access-tokens/).
+    - Login with `docker login --username <your-username>`
 
-You should now be able to access the application at http://localhost:3000.
+#### Clone the project
 
-> [!WARNING]  
-> After cloning or forking the repository, be cautious when pulling or syncing with the latest changes, as this may result in breaking conflicts.
+You can either use this template by:
 
-Cheers! 🥂
+- Click the **"Use this template"** button and follow the instruction
+- Or using the script below:
+
+```bash
+pnpm dlx tiged sangdth/nextjs-starter your-project
+```
+
+#### Install dependencies
+
+```bash
+cd your-project
+pnpm install
+```
+
+#### Setup environment variables
+
+For the first time, you need some default environment variables:
+
+```bash
+
+cp .env.example .env
+```
+
+Then, run the development server:
+
+```bash
+pnpm dev
+```
+
+Then, run the development server:
+
+```bash
+pnpm dev
+```
+
+#### Setup Prisma
+
+NOTE: The dev server need to be running, because we need Postgres instance.
+
+Sometimes, for example in fresh database situation when you have just started:
+
+```bash
+pnpm prisma migrate dev
+```
+
+#### Create New Component
+
+We use [ shadcn-ui ](https://ui.shadcn.com/) in this stack, and create 2 helper scripts for you:
+
+```bash
+# for adding new component
+pnpm ui:add <compnent-name>
+
+# for checking diffs
+pnpm ui:diff <component-name>
+```
+
+#### Start developing!
+
+Open [http://localhost:3000](http://localhost:3000) with your browser and start developing.
